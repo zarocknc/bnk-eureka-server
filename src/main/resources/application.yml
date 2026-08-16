@@ -1,0 +1,17 @@
+# =====================================================================
+# bnk-eureka-server — bootstrap de la aplicación
+# =====================================================================
+# La configuración operativa (puerto 8761, flags de Eureka, etc.) vive en
+# bnk-config-repo/bnk-eureka-server.yml y se sirve vía Config Server.
+# Aquí solo se define el bootstrap hacia el Config Server.
+# =====================================================================
+
+spring:
+  application:
+    name: bnk-eureka-server
+  config:
+    import: "optional:configserver:http://localhost:8888"
+  cloud:
+    config:
+      fail-fast: false
+      profile: dev
